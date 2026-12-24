@@ -1,0 +1,2 @@
+# Route requests to the React app so client-side pages do not return Netlify 404s.
+/* /index.html 200
