@@ -5,6 +5,9 @@ import './Navbar.css';
 function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [eventsMenuOpen, setEventsMenuOpen] = useState(false);
+  const isSubpage = window.location.pathname.replace(/\/+$/, '') !== '';
+  const showEventsMenu = eventsMenuOpen;
 
   useEffect(() => {
     const onScroll = () => {
@@ -27,14 +30,17 @@ function Navbar() {
     };
   }, [open]);
 
-  const closeMenu = () => setOpen(false);
+  const closeMenu = () => {
+    setOpen(false);
+    setEventsMenuOpen(false);
+  };
 
   return (
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       {/* Main navigation */}
       <div className="nav__main">
         <a
-          href="#home"
+          href={isSubpage ? '/#home' : '#home'}
           className="nav__brand"
           onClick={closeMenu}
           aria-label={`${site.fullName} home`}
@@ -57,21 +63,71 @@ function Navbar() {
           className={`nav__links ${open ? 'is-open' : ''}`}
           aria-label="Primary"
         >
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={closeMenu}
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) =>
+            link.label === 'Events' ? (
+              <div
+                key={link.href}
+                className={`nav__dropdown${showEventsMenu ? ' is-open' : ''}`}
+                onMouseEnter={() => setEventsMenuOpen(true)}
+                onMouseLeave={(event) => {
+                  if (!event.currentTarget.contains(document.activeElement)) {
+                    setEventsMenuOpen(false);
+                  }
+                }}
+                onFocus={() => {
+                  if (!open) setEventsMenuOpen(true);
+                }}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    setEventsMenuOpen(false);
+                  }
+                }}
+              >
+                <button
+                  type="button"
+                  className="nav__dropdown-trigger"
+                  aria-expanded={showEventsMenu}
+                  aria-haspopup="true"
+                  aria-controls="events-menu"
+                  onClick={() => {
+                    if (open) setEventsMenuOpen(true);
+                  }}
+                >
+                  Events
+                  <span className="nav__dropdown-caret" aria-hidden="true" />
+                </button>
+                <div id="events-menu" className="nav__dropdown-menu">
+                  <a href={link.href} onClick={closeMenu}>
+                    Events
+                  </a>
+                  <a
+                    href="/newsletter"
+                    onClick={closeMenu}
+                  >
+                    Newsletter
+                  </a>
+                </div>
+              </div>
+            ) : (
+              <a
+                key={link.href}
+                href={
+                  isSubpage && link.href.startsWith('#')
+                    ? `/${link.href}`
+                    : link.href
+                }
+                onClick={closeMenu}
+              >
+                {link.label}
+              </a>
+            )
+          )}
 
           {/* Buttons visible in the mobile menu */}
           <div className="nav__mobile-actions">
             <a
               className="btn btn--ghost"
-              href="#contact"
+              href="/contact"
               onClick={closeMenu}
             >
               Join / Volunteer
@@ -79,7 +135,7 @@ function Navbar() {
 
             <a
               className="btn btn--primary"
-              href="#contact"
+              href="/contact"
               onClick={closeMenu}
             >
               Support Work
@@ -89,11 +145,17 @@ function Navbar() {
 
         {/* Desktop action buttons */}
         <div className="nav__actions">
-          <a className="btn btn--ghost" href="#contact">
+          <a
+            className="btn btn--ghost"
+            href="/contact"
+          >
             Join / Volunteer
           </a>
 
-          <a className="btn btn--primary" href="#contact">
+          <a
+            className="btn btn--primary"
+            href="/contact"
+          >
             Support Work
           </a>
         </div>
@@ -105,7 +167,11 @@ function Navbar() {
           aria-expanded={open}
           aria-controls="primary-navigation"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => {
+            const nextOpen = !open;
+            setOpen(nextOpen);
+            if (!nextOpen) setEventsMenuOpen(false);
+          }}
         >
           <span />
           <span />

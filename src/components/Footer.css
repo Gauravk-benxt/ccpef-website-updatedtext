@@ -161,6 +161,10 @@
   letter-spacing: 0.15em;
 }
 
+.footer__newsletter {
+  scroll-margin-top: 7rem;
+}
+
 .footer__newsletter h3 {
   margin: 0.8rem 0;
   color: #fff;

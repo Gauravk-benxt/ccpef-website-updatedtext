@@ -5,6 +5,12 @@ leaders {
   align-items: stretch;
 }
 
+.leadership__explore {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
 .leader {
   position: relative;
   isolation: isolate;

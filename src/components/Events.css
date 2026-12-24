@@ -191,8 +191,9 @@
   height: 260px;
   margin-bottom: 1rem;
   border-radius: 16px;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
+  background: #f7faf4;
   transition: transform 0.35s ease;
 }
 

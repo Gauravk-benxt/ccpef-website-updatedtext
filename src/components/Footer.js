@@ -11,6 +11,7 @@ const emailJsConfig = {
 };
 
 function Footer() {
+  const isSubpage = window.location.pathname.replace(/\/+$/, '') !== '';
   const [email, setEmail] = useState('');
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState('');
@@ -70,7 +71,11 @@ function Footer() {
       <div className="footer__top">
         <div className="footer__grid">
           <div className="footer__brand">
-            <a className="footer__logo" href="#home" aria-label="CCPEF home">
+            <a
+              className="footer__logo"
+              href={isSubpage ? '/#home' : '#home'}
+              aria-label="CCPEF home"
+            >
               <img src="/image/web_logo.png" alt="" />
               <span>CCPEF</span>
             </a>
@@ -83,7 +88,15 @@ function Footer() {
             <ul>
               {footer.quickLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href}>{link.label}</a>
+                  <a
+                    href={
+                      isSubpage && link.href.startsWith('#')
+                        ? `/${link.href}`
+                        : link.href
+                    }
+                  >
+                    {link.label}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -94,13 +107,21 @@ function Footer() {
             <ul>
               {footer.focusAreas.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href}>{link.label}</a>
+                  <a
+                    href={
+                      isSubpage && link.href.startsWith('#')
+                        ? `/${link.href}`
+                        : link.href
+                    }
+                  >
+                    {link.label}
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="footer__newsletter">
+          <div className="footer__newsletter" id="newsletter">
             <span className="footer__eyebrow">STAY CONNECTED</span>
             <h3>Small actions.<br />A greener future.</h3>
             <p>{footer.subscribeText}</p>

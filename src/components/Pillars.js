@@ -116,7 +116,7 @@ function Pillars() {
                   <span key={tag}>{tag}</span>
                 ))}
               </div>
-              <a className="pillar__button" href="#contact" onClick={() => setSelectedPillar(null)}>
+              <a className="pillar__button" href="/contact" onClick={() => setSelectedPillar(null)}>
                 Get involved <span aria-hidden="true">→</span>
               </a>
             </div>

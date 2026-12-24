@@ -16,10 +16,10 @@ export const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'Vision & Mission', href: '#vision' },
   { label: 'Our Focus', href: '#focus' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Leadership', href: '#leadership' },
-  { label: 'Events', href: '#events' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Events', href: '/events' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 
@@ -31,7 +31,7 @@ export const hero = {
     'Climate Collective Pune Environmental Foundation (CCPEF) is dedicated to systemic change in urban sustainability, groundwater replenishment, hill conservation, and grassroots community empowerment.',
   primaryCta: {
     label: 'Join Our Mission',
-    href: '#contact',
+    href: '/contact',
   },
   secondaryCta: {
     label: 'Explore Our Work',
@@ -338,10 +338,8 @@ export const documentary = {
 };
 
 export const leadership = {
-  kicker: 'Leadership',
+  kicker: 'About Us',
   title: 'Leadership Profiles',
-  intro:
-    'Backed by over three decades of distinguished leadership spanning local governance, urban planning, FMCG marketing, social entrepreneurship, and environmental advocacy.',
   directors: [
     {
       name: 'Vaishali Patkar',
@@ -415,7 +413,7 @@ export const events = {
       text: 'A half-day Brain Storming session on International Climate Action Day, exploring CLIMATE EMOTIONS through systems thinking and participatory design to strengthen community well-being and develop actionable pathways forward.',
       image: '/image/ueicb.jpeg',
       seats: 'Limited seats',
-      registerHref: '#contact',
+      registerHref: '/contact',
     },
     {
       date: 'October 12-13, 2025',
@@ -511,10 +509,9 @@ export const footer = {
     { label: 'Home', href: '#home' },
     { label: 'Vision & Mission', href: '#vision' },
     { label: 'Focus Pillars', href: '#focus' },
-    { label: 'Current Projects', href: '#projects' },
-    { label: 'Directors Profile', href: '#leadership' },
-    { label: 'Climate Baithaks', href: '#events' },
-    { label: 'Contact & Office', href: '#contact' },
+    { label: 'Current Projects', href: '/projects' },
+    { label: 'About Us', href: '/about' },
+    { label: 'Contact & Office', href: '/contact' },
   ],
   focusAreas: [
     { label: 'Water & Groundwater Cell', href: '#groundwater' },

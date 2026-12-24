@@ -54,7 +54,7 @@ function Allies() {
           <span className="about__close-text">{about.closingText}</span>
 
           <div className="about__buttons">
-            <a className="btn btn--primary" href="#contact">
+            <a className="btn btn--primary" href="/contact">
               Donate <span aria-hidden="true">→</span>
             </a>
             <a className="btn btn--ghost" href="#focus">

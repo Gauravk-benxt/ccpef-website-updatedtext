@@ -16,7 +16,7 @@ function Join() {
             <article>
               <h3>{card.title}</h3>
               <p>{card.text}</p>
-              <a className="btn btn--primary" href="#contact">
+              <a className="btn btn--primary" href="/contact">
                 {card.cta}
               </a>
             </article>

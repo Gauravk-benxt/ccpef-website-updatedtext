@@ -3,17 +3,17 @@ import Reveal from './Reveal';
 import Section from './Section';
 import './Leadership.css';
 
-function Leadership() {
+function Leadership({ compact = false }) {
   return (
     <Section
       id="leadership"
       kicker={leadership.kicker}
       title={leadership.title}
     >
-      <div className="leaders">
+      <div className={`leaders${compact ? ' leaders--compact' : ''}`}>
         {leadership.directors.map((person, index) => (
           <Reveal key={person.name} delay={index * 70}>
-            <article className="leader">
+            <article className={`leader${compact ? ' leader--compact' : ''}`}>
               <div className="leader__avatar" aria-label={person.name}>
                 <img src={person.image} alt={person.name} />
               </div>
@@ -40,22 +40,33 @@ function Leadership() {
               </div>
               <p className="leader__summary">{person.summary}</p>
               <p className="leader__aff">{person.affiliation}</p>
-              <p>{person.bio}</p>
-              <h4>Key Career Milestones & Civic Impact:</h4>
-              <ul>
-                {person.milestones.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <div className="leader__tags">
-                {person.expertise.map((item) => (
-                  <span key={item}>{item}</span>
-                ))}
-              </div>
+              {!compact && (
+                <>
+                  <p>{person.bio}</p>
+                  <h4>Key Career Milestones & Civic Impact:</h4>
+                  <ul>
+                    {person.milestones.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <div className="leader__tags">
+                    {person.expertise.map((item) => (
+                      <span key={item}>{item}</span>
+                    ))}
+                  </div>
+                </>
+              )}
             </article>
           </Reveal>
         ))}
       </div>
+      {compact && (
+        <div className="leadership__explore">
+          <a className="btn btn--primary" href="/about">
+            Explore About Us
+          </a>
+        </div>
+      )}
     </Section>
   );
 }

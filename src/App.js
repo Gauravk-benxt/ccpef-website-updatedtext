@@ -5,6 +5,7 @@ import Pillars from './components/Pillars';
 import Projects from './components/Projects';
 import Leadership from './components/Leadership';
 import Events from './components/Events';
+import Newsletter from './components/Newsletter';
 import Join from './components/Join';
 import Allies from './components/Allies';
 // import Faq from './components/Faq';
@@ -13,6 +14,36 @@ import Footer from './components/Footer';
 import './App.css';
 
 function App() {
+  const currentPath = window.location.pathname.replace(/\/+$/, '');
+
+  if (
+    currentPath === '/events' ||
+    currentPath === '/newsletter' ||
+    currentPath === '/contact' ||
+    currentPath === '/about' ||
+    currentPath === '/projects'
+  ) {
+    return (
+      <div className="site">
+        <Navbar />
+        <main>
+          {currentPath === '/events' ? (
+            <Events showAll />
+          ) : currentPath === '/newsletter' ? (
+            <Newsletter />
+          ) : currentPath === '/contact' ? (
+            <Contact />
+          ) : currentPath === '/about' ? (
+            <Leadership />
+          ) : (
+            <Projects />
+          )}
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
   return (
     <div className="site">
       <Navbar />
@@ -22,12 +53,11 @@ function App() {
         <Pillars />
         <Projects />
         {/* <Documentary /> */}
-        <Leadership />
+        <Leadership compact />
         <Events />
         <Join />
         {/* <Faq /> */}
         <Allies />
-        <Contact />
       </main>
       <Footer />
     </div>
