@@ -81,7 +81,11 @@ test('renders the newsletter page and its published title and PDF', async () => 
     expect(
       await screen.findByRole('heading', { name: 'Foundation Update' })
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'View PDF' })).toHaveAttribute(
+    expect(
+      screen.getByRole('link', {
+        name: 'View Newsletter: Foundation Update',
+      })
+    ).toHaveAttribute(
       'href',
       'https://cdn.sanity.io/files/dbscf9i7/production/update.pdf'
     );
